@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entropy — Projeler</title>
+<meta name="description" content="Entropy çatısı altında piyasa analizi, web arşivleri ve yapay zekâ araştırmaları. FlowMap, ShowMe, Panoptes, Awareness ve Prizma.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./assets/entropy.svg">
+<link rel="stylesheet" href="./main.css">
+<script defer src="./site.js"></script>
+<script defer src="./field.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.16c-3.23.71-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.74.08-.72.08-.72 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.26 3.4.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.49.12-3.09 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.82 0c2.23-1.51 3.2-1.2 3.2-1.2.65 1.6.25 2.79.13 3.09a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+</svg>
+<header class="wrap">
+<a href="#top" class="brand"><img src="./assets/entropy.svg" width="37" height="37" alt="">Entropy</a>
+<nav>
+<a href="#projects" data-en="Projects">Projeler</a>
+<button id="about" data-en="About">Hakkında</button>
+<a href="https://github.com/nazmiefearmutcu" target="_blank" rel="noopener" class="gh" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#external"/></svg></a>
+<button id="language" aria-label="English" lang="en"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></svg><span>EN</span></button>
+</nav></header>
+<main>
+<div class="hero wrap">
+<div class="intro"><h1>Entropy</h1>
+<p data-en="Five open-source projects exploring financial markets, web archives and machine learning.">Piyasa analizi, web arşivleri ve yapay zekâ araştırmalarını bir araya getiren beş açık kaynak projesi.</p>
+<a class="primary" href="#projects"><span data-en="Explore projects">Projeleri keşfet</span><svg><use href="#down"/></svg></a>
+</div>
+<canvas aria-hidden="true"></canvas>
+</div>
+<section class="wrap" id="projects">
+<div class="heading"><h2 data-en="Projects">Projeler</h2>
+<div class="mode">
+<button id="grid" aria-label="Izgara görünümü" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+<button id="list" aria-label="Liste görünümü" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg></button>
+</div></div>
+<div class="shelf">
+<a class="project" data-id="flowmap" href="https://flowmap.com.tr/">
+<img width="54" height="54" src="./assets/flowmap.svg" alt="">
+<h3>FlowMap</h3><p data-en="Order flow and liquidity heatmap">Emir akışı ve likidite haritası</p><svg><use href="#external"/></svg>
+</a>
+<a class="project" data-id="showme" href="https://github.com/nazmiefearmutcu/showMe">
+<img width="54" height="54" src="./assets/showme.png" alt="">
+<h3>ShowMe</h3><p data-en="Financial research terminal">Finans terminali</p><svg><use href="#external"/></svg>
+</a>
+<a class="project" data-id="panoptes" href="https://panoptes.com.tr/">
+<img width="54" height="54" src="./assets/panoptes.svg" alt="">
+<h3>Panoptes</h3><p data-en="Charts and technical analysis">Grafikler ve teknik analiz</p><svg><use href="#external"/></svg>
+</a>
+<a class="project" data-id="awareness" href="https://github.com/nazmiefearmutcu/awareness">
+<img width="54" height="54" src="./assets/awareness.svg" alt="">
+<h3>Awareness</h3><p data-en="Web archives and text analysis">Web arşivi ve metin analizi</p><svg><use href="#external"/></svg>
+</a>
+<a class="project" data-id="prizma" href="https://github.com/nazmiefearmutcu/Prizma">
+<img width="54" height="54" src="./assets/prizma.svg" alt="">
+<h3>Prizma</h3><p data-en="Machine learning research">Yapay zekâ araştırmaları</p><svg><use href="#external"/></svg>
+</a>
+</div></section>
+</main>
+<footer class="wrap"><span>© 2026 Entropy</span><a href="#top"><span data-en="Back to top">Başa dön</span><svg><use href="#down"/></svg></a></footer>
+<dialog aria-labelledby="title">
+<form method="dialog"><button id="close" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+<img width="60" height="60" alt=""><h2 id="title"></h2><p></p><div class="actions"></div></dialog>
+</body></html>
+
