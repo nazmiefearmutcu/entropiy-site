@@ -27,12 +27,8 @@ p{color:var(--mid)}
 .primary{background:var(--ink);color:white;width:fit-content;padding:15px 23px 15px 25px;gap:20px;font-size:15px;font-weight:550;border-radius:36px;transition:background .2s}
 .primary:hover{background:#484848}
 .primary svg{width:18px}
-.field{position:absolute;width:67%;height:117%;right:-7.5%;top:-8%;mask-image:linear-gradient(90deg,transparent,#111 11%,#111 93%,transparent),linear-gradient(transparent,#111 10%,#111 90%,transparent);mask-composite:intersect}
-.field img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
-@media (min-width:851px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .field img{transition:transform .35s ease-out}
-  .field:hover img{transition-duration:.15s}
-}
+.field{pointer-events:none;position:absolute;width:67%;height:117%;right:-7.5%;top:-8%;mask-image:linear-gradient(90deg,transparent,#111 11%,#111 93%,transparent),linear-gradient(transparent,#111 10%,#111 90%,transparent);mask-composite:intersect}
+.field img{display:block;width:100%;height:100%;object-fit:contain}
 #projects{padding:24px 0 70px}
 h2{font-size:clamp(32px,2.6vw,42px);font-weight:580;line-height:1.14;letter-spacing:-.055em}
 .mode{gap:3px}
