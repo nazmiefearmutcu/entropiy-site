@@ -14,19 +14,15 @@ const projects = {
     'Turn public web archives and RSS feeds into a searchable local collection. Trace when a topic first appeared, which sources covered it and how often it came up.'],
   prizma: ['Prizma',
     'Bir model yeni bir görev öğrenirken eski bilgilerini nasıl koruyabilir? Prizma, sürekli öğrenme, dizi modelleri ve bellek üzerine küçük ölçekli deneylerle bu soruyu araştırır. Kod, karşılaştırmalar ve deneylerin sınırları birlikte yayımlanır.',
-    'How can a model learn a new task while retaining earlier knowledge? Prizma explores continual learning, sequence models and memory through small-scale experiments, with code, comparisons and limitations published together.'],
-  about: ['', 
-    'Entropy, Nazmi Efe Armutcu’nun beş açık kaynak projesini bir araya getiriyor. FlowMap, ShowMe ve Panoptes piyasaları farklı açılardan inceliyor. Awareness web metinlerini araştırmaya açarken Prizma, öğrenme ve bellek üzerine deneylere odaklanıyor.',
-    'Entropy brings together five open-source projects by Nazmi Efe Armutcu. FlowMap, ShowMe and Panoptes explore financial markets from different angles. Awareness makes web archives searchable, while Prizma investigates learning and memory.']
+    'How can a model learn a new task while retaining earlier knowledge? Prizma explores continual learning, sequence models and memory through small-scale experiments, with code, comparisons and limitations published together.']
 };
 const dialog = $('dialog');
 let english = false;
 const t = (tr,en) => english ? en : tr;
-function describe(id) {
-  const [repo,tr,en] = projects[id];
-  const item = document.querySelector('[data-id="'+id+'"]');
-  $('#title').textContent = item ? item.querySelector('h3').textContent : t('Entropy hakkında','About Entropy');
-  $('dialog img').src = (item || $('.brand')).querySelector('img').src;
+function describe(item) {
+  const [repo,tr,en] = projects[item.dataset.id];
+  $('#title').textContent = item.querySelector('h3').textContent;
+  $('dialog img').src = item.querySelector('img').src;
   $('dialog p').textContent = t(tr,en);
   const actions = $('.actions');
   actions.replaceChildren();
@@ -40,15 +36,15 @@ function describe(id) {
     if (!actions.childElementCount) el.className='primary';
     actions.append(el);
   }
-  if (item && !item.href.includes('github.com')) link(t('Siteye git','Open website'),item.href);
-  link(repo ? t('Kaynak kodu','Source code') : 'GitHub', $('.gh').href+(repo?'/'+repo:''));
+  if (!item.href.includes('github.com')) link(t('Siteye git','Open website'),item.href);
+  link(t('Kaynak kodu','Source code'), $('.gh').href+'/'+repo);
   dialog.showModal();
 }
-for (const el of document.querySelectorAll('.project,#about')) {
+for (const el of document.querySelectorAll('.project')) {
   el.addEventListener('click', event => {
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
     event.preventDefault();
-    describe(el.dataset.id || 'about');
+    describe(el);
   });
 }
 dialog.addEventListener('click', e => {
