@@ -1,80 +1,63 @@
 const $ = selector => document.querySelector(selector);
-const projects = {
-  flowmap: ['FlowMap-Trade-Terminal',
-    'Emir defterindeki likiditenin zaman içinde nasıl değiştiğini ısı haritasında gösterir. İşlem baloncuklarıyla gerçekleşen alım satımları takip edebilir, kaydettiğiniz seansı yeniden oynatabilirsiniz.',
-    'See how liquidity shifts across the order book on a heatmap. Follow executed trades as bubbles and replay recorded sessions to examine a move in detail.'],
-  showme: ['showMe',
-    'Şirket bilançolarını, ekonomik takvimi ve haberleri tek bir masaüstü terminalinde toplar. Piyasayı farklı zaman aralıklarında tarayabilir, portföyünüzdeki varlıkların birlikte nasıl hareket ettiğini inceleyebilirsiniz.',
-    'Explore financial statements, economic releases and news in one desktop terminal. Scan markets across timeframes and examine how assets in your portfolio move together.'],
-  panoptes: ['Panoptes',
-    'Hisse senetlerini, borsa yatırım fonlarını ve kripto varlıkları web ve Windows üzerinde inceleyin. Fiyat grafiklerine göstergeler ekleyebilir, kendi çizimlerinizi yapabilir ve farklı zaman aralıkları arasında geçiş yapabilirsiniz.',
-    'Study equities, ETFs and crypto on the web or Windows. Add indicators, annotate price charts and switch between timeframes.'],
-  awareness: ['awareness',
-    'Herkese açık web arşivlerinden ve RSS akışlarından gelen metinleri bilgisayarınızda aranabilir bir arşive dönüştürür. Bir konunun hangi kaynaklarda, ne zaman ve ne sıklıkta geçtiğini araştırabilirsiniz.',
-    'Turn public web archives and RSS feeds into a searchable local collection. Trace when a topic first appeared, which sources covered it and how often it came up.'],
-  prizma: ['Prizma',
-    'Bir model yeni bir görev öğrenirken eski bilgilerini nasıl koruyabilir? Prizma, sürekli öğrenme, dizi modelleri ve bellek üzerine küçük ölçekli deneylerle bu soruyu araştırır. Kod, karşılaştırmalar ve deneylerin sınırları birlikte yayımlanır.',
-    'How can a model learn a new task while retaining earlier knowledge? Prizma explores continual learning, sequence models and memory through small-scale experiments, with code, comparisons and limitations published together.']
-};
-const dialog = $('dialog');
+const all = selector => [...document.querySelectorAll(selector)];
+
+// Language
 let english = false;
-const t = (tr,en) => english ? en : tr;
-function describe(item) {
-  const [repo,tr,en] = projects[item.dataset.id];
-  $('#title').textContent = item.querySelector('h3').textContent;
-  $('dialog img').src = item.querySelector('img').src;
-  $('dialog p').textContent = t(tr,en);
-  const actions = $('.actions');
-  actions.replaceChildren();
-  function link(label,url) {
-    const el = document.createElement('a');
-    el.textContent = label;
-    el.href = url;
-    el.target = '_blank';
-    el.rel = 'noopener';
-    el.append($('.project svg').cloneNode(true));
-    if (!actions.childElementCount) el.className='primary';
-    actions.append(el);
-  }
-  if (!item.href.includes('github.com')) link(t('Siteye git','Open website'),item.href);
-  link(t('Kaynak kodu','Source code'), $('.gh').href+'/'+repo);
-  dialog.showModal();
-}
-for (const el of document.querySelectorAll('.project')) {
-  el.addEventListener('click', event => {
-    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
-    event.preventDefault();
-    describe(el);
-  });
-}
-dialog.addEventListener('click', e => {
-  if(e.target!==dialog) return;
-  const b=dialog.getBoundingClientRect();
-  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) dialog.close();
-});
-for(const el of document.querySelectorAll('.mode button')) el.onclick = () => {
-  $('.shelf').classList.toggle('rows',el.id==='list');
-  for (const button of document.querySelectorAll('.mode button')) button.setAttribute('aria-pressed',button===el);
-};
+const t = (tr, en) => english ? en : tr;
 function setLanguage(en) {
   english = en;
-  document.documentElement.lang=t('tr','en');
-  document.title='Entropy — '+t('Projeler','Projects');
-  for (const el of document.querySelectorAll('[data-en]')) {
+  document.documentElement.lang = t('tr', 'en');
+  document.title = 'Entropiy — ' + t('Projeler', 'Projects');
+  for (const el of all('[data-en]')) {
     el.dataset.tr ??= el.textContent;
-    el.textContent=t(el.dataset.tr,el.dataset.en);
+    el.textContent = t(el.dataset.tr, el.dataset.en);
   }
-  $('#language span').textContent=t('EN','TR');
-  $('#language').lang=t('en','tr');
-  $('#language').ariaLabel=t('English','Türkçe');
-  $('#close').ariaLabel=t('Kapat','Close');
-  $('#grid').title=$('#grid').ariaLabel=t('Izgara görünümü','Grid view');
-  $('#list').title=$('#list').ariaLabel=t('Liste görünümü','List view');
+  for (const el of all('[data-en-alt]')) {
+    el.dataset.trAlt ??= el.alt;
+    el.alt = t(el.dataset.trAlt, el.dataset.enAlt);
+  }
+  $('nav').ariaLabel = t('Projeler', 'Projects');
+  $('#language span').textContent = t('EN', 'TR');
+  $('#language').lang = t('en', 'tr');
+  $('#language').ariaLabel = t('English', 'Türkçe');
 }
-setLanguage(new URLSearchParams(location.search).get('lang')==='en');
-$('#language').onclick=()=>{
+setLanguage(new URLSearchParams(location.search).get('lang') === 'en');
+$('#language').onclick = () => {
   setLanguage(!english);
-  const url=new URL(location.href);
-  if(english) url.searchParams.set('lang','en'); else url.searchParams.delete('lang');
-  try {history.replaceState(null,'',url)} catch {}
+  const url = new URL(location.href);
+  if (english) url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+  try { history.replaceState(null, '', url); } catch {}
 };
+
+// Mark the project on screen in the header
+const links = new Map(all('nav a').map(a => [a.hash.slice(1), a]));
+const observer = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    const link = links.get(target.id);
+    if (isIntersecting) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+  }
+}, { rootMargin: '-50% 0px -50% 0px' });
+all('.project').forEach(section => observer.observe(section));
+
+// The stages run on CSS scroll timelines. Where those are missing, scrub the same keyframes by hand.
+if (!CSS.supports('animation-timeline', 'view()')) {
+  document.documentElement.classList.add('scrub');
+  const stages = all('.stage').map(stage => ({ stage, animations: null }));
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const bar = $('header').offsetHeight;
+    for (const item of stages) {
+      const box = item.stage.getBoundingClientRect();
+      if (box.top > innerHeight || box.bottom < 0) continue;
+      item.animations ??= item.stage.getAnimations({ subtree: true });
+      const enter = Math.min(1, Math.max(0, 1 - (box.top - bar) / (innerHeight - bar)));
+      const pinned = Math.min(1, Math.max(0, (bar - box.top) / (box.height - innerHeight + bar)));
+      for (const a of item.animations) a.currentTime = 1000 * (a.animationName === 'grow' ? enter : pinned);
+    }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+}

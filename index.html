@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Entropy — Projeler</title>
-<meta name="description" content="Entropy çatısı altında piyasa analizi, web arşivleri ve yapay zekâ araştırmaları. FlowMap, ShowMe, Panoptes, Awareness ve Prizma.">
+<title>Entropiy — Projeler</title>
+<meta name="description" content="Entropiy çatısı altında piyasa analizi, web arşivleri ve yapay zekâ araştırmaları. FlowMap, ShowMe, Panoptes, Awareness ve Prizma.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./assets/entropy.svg">
-<link rel="stylesheet" href="./main.css?v=3">
-<script defer src="./site.js?v=3"></script>
+<link rel="stylesheet" href="./main.css?v=5">
+<script defer src="./site.js?v=5"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -16,55 +16,167 @@
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
 <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.16c-3.23.71-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.74.08-.72.08-.72 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.26 3.4.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.49.12-3.09 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.82 0c2.23-1.51 3.2-1.2 3.2-1.2.65 1.6.25 2.79.13 3.09a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
 </svg>
-<header class="wrap">
-<a href="#top" class="brand"><img src="./assets/entropy.svg" width="37" height="37" alt="">Entropy</a>
-<nav>
-<a href="#projects" data-en="Projects">Projeler</a>
-<a href="https://github.com/nazmiefearmutcu" target="_blank" rel="noopener" class="gh" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#external"/></svg></a>
-<button id="language" aria-label="English" lang="en"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></svg><span>EN</span></button>
-</nav></header>
+<header><div class="bar">
+<a href="#top" class="brand"><img src="./assets/entropy.svg" width="32" height="32" alt=""><span>Entropiy</span></a>
+<nav aria-label="Projeler" data-en-label="Projects">
+<a href="#flowmap" aria-label="FlowMap"><img src="./assets/flowmap.svg" width="24" height="24" alt=""><span>FlowMap</span></a>
+<a href="#showme" aria-label="ShowMe"><img src="./assets/showme.svg" width="24" height="24" alt=""><span>ShowMe</span></a>
+<a href="#panoptes" aria-label="Panoptes"><img src="./assets/panoptes.svg" width="24" height="24" alt=""><span>Panoptes</span></a>
+<a href="#awareness" aria-label="Awareness"><img src="./assets/awareness.svg" width="24" height="24" alt=""><span>Awareness</span></a>
+<a href="#prizma" aria-label="Prizma"><img src="./assets/prizma.svg" width="24" height="24" alt=""><span>Prizma</span></a>
+</nav>
+<div class="tools"><a href="https://github.com/nazmiefearmutcu" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg></a>
+<button id="language" aria-label="English" lang="en"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></svg><span>EN</span></button></div>
+</div></header>
 <main>
-<div class="hero wrap">
-<div class="intro"><h1>Entropy</h1>
-<p data-en="Five open-source projects exploring financial markets, web archives and machine learning.">Piyasa analizi, web arşivleri ve yapay zekâ araştırmalarını bir araya getiren beş açık kaynak projesi.</p>
-<a class="primary" href="#projects"><span data-en="Explore projects">Projeleri keşfet</span><svg><use href="#down"/></svg></a>
-</div>
-<picture class="field" aria-hidden="true">
-<source media="(max-width: 850px)" srcset="./assets/field-small.webp">
-<img src="./assets/field.webp" width="1050" height="852" alt="" decoding="async" draggable="false">
+<div class="hero">
+<picture>
+<source media="(max-aspect-ratio: 1/1)" srcset="./assets/entropy-tall.webp" width="1290" height="1500">
+<img src="./assets/entropy-wide.webp" width="2880" height="1800" fetchpriority="high" alt="Düzenli bir kristal, noktaları dağılarak gaza dönüşüyor." data-en-alt="An ordered crystal whose points scatter into a gas.">
 </picture>
+<div class="intro">
+<h1>Entropiy</h1>
+<p data-en="Five open-source projects exploring financial markets, web archives and machine learning.">Piyasa analizi, web arşivleri ve yapay zekâ araştırmalarını bir araya getiren beş açık kaynak projesi.</p>
+<a class="primary" href="#flowmap"><span data-en="Explore projects">Projeleri keşfet</span><svg><use href="#down"/></svg></a>
 </div>
-<section class="wrap" id="projects">
-<div class="heading"><h2 data-en="Projects">Projeler</h2>
-<div class="mode">
-<button id="grid" aria-label="Izgara görünümü" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
-<button id="list" aria-label="Liste görünümü" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg></button>
+</div>
+<section class="project" id="flowmap" aria-labelledby="flowmap-name">
+<div class="opening wrap">
+<img src="./assets/flowmap.svg" width="96" height="96" alt="">
+<h2 id="flowmap-name">FlowMap</h2>
+<p data-en="Shows the orders waiting on an exchange as a live heatmap.">Borsada bekleyen emirleri canlı bir ısı haritasında gösterir.</p>
+<div class="links"><a class=primary href="https://flowmap.com.tr/" target="_blank" rel="noopener"><span data-en="Open website">Siteye git</span><svg><use href="#external"/></svg></a><a href="https://apps.microsoft.com/detail/9nl9c08z47st" target="_blank" rel="noopener"><span data-en="Get it from Microsoft Store">Microsoft Store’dan indir</span><svg><use href="#external"/></svg></a><a href="https://github.com/nazmiefearmutcu/FlowMap-Trade-Terminal" target="_blank" rel="noopener"><span data-en="Source code">Kaynak kodu</span><svg><use href="#external"/></svg></a></div>
+</div>
+<div class="stage"><div class="pin">
+<div class="frame">
+<div class="layer"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.4;--dy1:0.38;--dz1:1.75;--dx2:0.74;--dy2:0.6;--dz2:2.0;--dx3:0.45;--dy3:0.5;--dz3:1.12;--mx0:0.5;--my0:0.5;--mz0:1;--mx1:0.5;--my1:0.38;--mz1:1.3;--mx2:0.852;--my2:0.62;--mz2:1.35;--mx3:0.62;--my3:0.5;--mz3:1" src="./assets/shots/flowmap-1.webp" srcset="./assets/shots/flowmap-1-s.webp 1440w, ./assets/shots/flowmap-1.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="FlowMap: BTCUSDT likidite haritası, emir defteri ve işlem akışı" data-en-alt="FlowMap: BTCUSDT liquidity heatmap, order book and trade tape"></div>
+<div class="layer in3"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.4;--dy1:0.38;--dz1:1.75;--dx2:0.74;--dy2:0.6;--dz2:2.0;--dx3:0.45;--dy3:0.5;--dz3:1.12;--mx0:0.5;--my0:0.5;--mz0:1;--mx1:0.5;--my1:0.38;--mz1:1.3;--mx2:0.852;--my2:0.62;--mz2:1.35;--mx3:0.62;--my3:0.5;--mz3:1" src="./assets/shots/flowmap-2.webp" srcset="./assets/shots/flowmap-2-s.webp 1440w, ./assets/shots/flowmap-2.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="FlowMap: on altı saatlik kaydedilmiş likidite" data-en-alt="FlowMap: sixteen hours of recorded liquidity"></div>
+</div>
+<div class="card">
+<div class="cap cap0"><h3 data-en="See the liquidity">Likiditeyi görün</h3><p data-en="Bright bands mark prices where large orders are waiting. The map changes as orders are added and pulled.">Parlak bantlar, büyük emirlerin beklediği fiyatlardır. Emirler eklendikçe ve çekildikçe harita değişir.</p></div>
+<div class="cap cap1"><h3 data-en="Follow each trade where it happened">Her işlemi yerinde izleyin</h3><p data-en="Buys and sells are marked at their price. Large lots, absorption and iceberg orders get a label.">Alışlar ve satışlar gerçekleştikleri fiyatta işaretlenir. Büyük lotlar, emilim ve buzdağı emirleri etiketlenir.</p></div>
+<div class="cap cap2"><h3 data-en="Keep the order book beside you">Emir defterini yanınızda tutun</h3><p data-en="The side panel shows the size waiting at each price, the balance of buying and selling, and the latest trades.">Yan panel her fiyatta bekleyen miktarı, alış satış dengesini ve son işlemleri gösterir.</p></div>
+<div class="cap cap3"><h3 data-en="Rewind the session">Seansı geri sarın</h3><p data-en="Pause, speed up and replay the sessions you recorded. This view holds sixteen hours.">Kaydettiğiniz seansları durdurun, hızlandırın, yeniden oynatın. Bu görüntüde on altı saatlik kayıt var.</p></div>
+</div>
 </div></div>
-<div class="shelf">
-<a class="project" data-id="flowmap" href="https://flowmap.com.tr/">
-<img width="54" height="54" src="./assets/flowmap.svg" alt="">
-<h3>FlowMap</h3><p data-en="Order flow and liquidity heatmap">Emir akışı ve likidite haritası</p><svg><use href="#external"/></svg>
-</a>
-<a class="project" data-id="showme" href="https://github.com/nazmiefearmutcu/showMe">
-<img width="54" height="54" src="./assets/showme.svg" alt="">
-<h3>ShowMe</h3><p data-en="Financial research terminal">Finans terminali</p><svg><use href="#external"/></svg>
-</a>
-<a class="project" data-id="panoptes" href="https://panoptes.com.tr/">
-<img width="54" height="54" src="./assets/panoptes.svg" alt="">
-<h3>Panoptes</h3><p data-en="Charts and technical analysis">Grafikler ve teknik analiz</p><svg><use href="#external"/></svg>
-</a>
-<a class="project" data-id="awareness" href="https://github.com/nazmiefearmutcu/awareness">
-<img width="54" height="54" src="./assets/awareness.svg" alt="">
-<h3>Awareness</h3><p data-en="Web archives and text analysis">Web arşivi ve metin analizi</p><svg><use href="#external"/></svg>
-</a>
-<a class="project" data-id="prizma" href="https://github.com/nazmiefearmutcu/Prizma">
-<img width="54" height="54" src="./assets/prizma.svg" alt="">
-<h3>Prizma</h3><p data-en="Machine learning research">Yapay zekâ araştırmaları</p><svg><use href="#external"/></svg>
-</a>
-</div></section>
+<dl class="facts wrap">
+<div><dt data-en="Markets">Piyasalar</dt><dd data-en="Live order books on crypto exchanges. For equities, futures and currencies, whatever data is available, with estimates labelled.">Kripto borsalarında canlı emir defteri. Hisse, vadeli işlem ve dövizde erişilebilen veri; tahminler ayrıca etiketlenir.</dd></div>
+<div><dt data-en="Platforms">Platformlar</dt><dd data-en="Windows, macOS, Linux">Windows, macOS, Linux</dd></div>
+<div><dt data-en="Latest version">Son sürüm</dt><dd data-en="1.7.2">1.7.2</dd></div>
+<div><dt data-en="License">Lisans</dt><dd data-en="Apache 2.0">Apache 2.0</dd></div>
+</dl>
+</section>
+<section class="project" id="showme" aria-labelledby="showme-name">
+<div class="opening wrap">
+<img src="./assets/showme.svg" width="96" height="96" alt="">
+<h2 id="showme-name">ShowMe</h2>
+<p data-en="Brings charts, financial statements, valuation and news into one desktop terminal.">Grafikleri, bilançoları, değerlemeyi ve haberleri tek bir masaüstü terminalinde toplar.</p>
+<div class="links"><a class=primary href="https://github.com/nazmiefearmutcu/showMe/releases/latest" target="_blank" rel="noopener"><span data-en="Download for Windows">Windows için indir</span><svg><use href="#external"/></svg></a><a href="https://github.com/nazmiefearmutcu/showMe" target="_blank" rel="noopener"><span data-en="Source code">Kaynak kodu</span><svg><use href="#external"/></svg></a></div>
+</div>
+<div class="stage"><div class="pin">
+<div class="frame">
+<div class="layer"><img style="--dx0:0.5;--dy0:0.525;--dz0:1.04;--dx1:0.5;--dy1:0.53;--dz1:1.07;--dx2:0.5;--dy2:0.53;--dz2:1.04;--dx3:0.5;--dy3:0.53;--dz3:1.03;--mx0:0.72;--my0:0.5;--mz0:1;--mx1:0.235;--my1:0.5;--mz1:1;--mx2:0.45;--my2:0.6;--mz2:1.3;--mx3:0.24;--my3:0.5;--mz3:1" src="./assets/shots/showme-1.webp" srcset="./assets/shots/showme-1-s.webp 1440w, ./assets/shots/showme-1.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="ShowMe: Apple fiyat grafiği ve önemli seviyeler" data-en-alt="ShowMe: Apple price chart and key levels"></div>
+<div class="layer in1"><img style="--dx0:0.5;--dy0:0.525;--dz0:1.04;--dx1:0.5;--dy1:0.53;--dz1:1.07;--dx2:0.5;--dy2:0.53;--dz2:1.04;--dx3:0.5;--dy3:0.53;--dz3:1.03;--mx0:0.72;--my0:0.5;--mz0:1;--mx1:0.235;--my1:0.5;--mz1:1;--mx2:0.45;--my2:0.6;--mz2:1.3;--mx3:0.24;--my3:0.5;--mz3:1" src="./assets/shots/showme-2.webp" srcset="./assets/shots/showme-2-s.webp 1440w, ./assets/shots/showme-2.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="ShowMe: indirgenmiş nakit akışı modeli" data-en-alt="ShowMe: discounted cash flow model"></div>
+<div class="layer in2"><img style="--dx0:0.5;--dy0:0.525;--dz0:1.04;--dx1:0.5;--dy1:0.53;--dz1:1.07;--dx2:0.5;--dy2:0.53;--dz2:1.04;--dx3:0.5;--dy3:0.53;--dz3:1.03;--mx0:0.72;--my0:0.5;--mz0:1;--mx1:0.235;--my1:0.5;--mz1:1;--mx2:0.45;--my2:0.6;--mz2:1.3;--mx3:0.24;--my3:0.5;--mz3:1" src="./assets/shots/showme-3.webp" srcset="./assets/shots/showme-3-s.webp 1440w, ./assets/shots/showme-3.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="ShowMe: dünya piyasaları haritası" data-en-alt="ShowMe: world markets map"></div>
+<div class="layer in3"><img style="--dx0:0.5;--dy0:0.525;--dz0:1.04;--dx1:0.5;--dy1:0.53;--dz1:1.07;--dx2:0.5;--dy2:0.53;--dz2:1.04;--dx3:0.5;--dy3:0.53;--dz3:1.03;--mx0:0.72;--my0:0.5;--mz0:1;--mx1:0.235;--my1:0.5;--mz1:1;--mx2:0.45;--my2:0.6;--mz2:1.3;--mx3:0.24;--my3:0.5;--mz3:1" src="./assets/shots/showme-4.webp" srcset="./assets/shots/showme-4-s.webp 1440w, ./assets/shots/showme-4.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="ShowMe: korelasyon matrisi" data-en-alt="ShowMe: correlation matrix"></div>
+</div>
+<div class="card">
+<div class="cap cap0"><h3 data-en="Read a company on one screen">Şirkete tek ekrandan bakın</h3><p data-en="The price chart, key levels, indicators and company news sit side by side.">Fiyat grafiği, önemli seviyeler, göstergeler ve şirket haberleri yan yana durur.</p></div>
+<div class="cap cap1"><h3 data-en="Estimate what it is worth">Değerini hesaplayın</h3><p data-en="The discounted cash flow model turns your assumptions into an estimated value per share.">İndirgenmiş nakit akışı modeli, varsayımlarınızdan hisse başına bir değer tahmini çıkarır.</p></div>
+<div class="cap cap2"><h3 data-en="See the world on one map">Dünyayı bir haritada görün</h3><p data-en="Compare the daily change across countries, then open the equities of the one you pick.">Ülke piyasalarının günlük değişimini karşılaştırın, sonra seçtiğiniz ülkenin hisselerine inin.</p></div>
+<div class="cap cap3"><h3 data-en="Find what moves together">Birlikte hareket edenleri bulun</h3><p data-en="Check the correlation between equities, indices, currencies, crypto and gold over the period you choose.">Hisse, endeks, döviz, kripto ve altın arasındaki korelasyonu seçtiğiniz dönem için inceleyin.</p></div>
+</div>
+</div></div>
+<dl class="facts wrap">
+<div><dt data-en="Other tools">Diğer araçlar</dt><dd data-en="Options, rates, economic calendar, market scans, portfolio analysis and backtests">Opsiyonlar, faizler, ekonomik takvim, piyasa taraması, portföy analizi ve geriye dönük test</dd></div>
+<div><dt data-en="Platform">Platform</dt><dd data-en="Windows">Windows</dd></div>
+<div><dt data-en="Latest version">Son sürüm</dt><dd data-en="0.4.0">0.4.0</dd></div>
+<div><dt data-en="License">Lisans</dt><dd data-en="MIT">MIT</dd></div>
+</dl>
+</section>
+<section class="project" id="panoptes" aria-labelledby="panoptes-name">
+<div class="opening wrap">
+<img src="./assets/panoptes.svg" width="96" height="96" alt="">
+<h2 id="panoptes-name">Panoptes</h2>
+<p data-en="Opens equity, ETF and crypto charts in your browser.">Hisse, fon ve kripto grafiklerini tarayıcınızda açar.</p>
+<div class="links"><a class=primary href="https://panoptes.com.tr/" target="_blank" rel="noopener"><span data-en="Open Panoptes">Panoptes’i aç</span><svg><use href="#external"/></svg></a><a href="https://github.com/nazmiefearmutcu/Panoptes/releases/latest" target="_blank" rel="noopener"><span data-en="Download for Windows">Windows için indir</span><svg><use href="#external"/></svg></a><a href="https://github.com/nazmiefearmutcu/Panoptes" target="_blank" rel="noopener"><span data-en="Source code">Kaynak kodu</span><svg><use href="#external"/></svg></a></div>
+</div>
+<div class="stage"><div class="pin">
+<div class="frame">
+<div class="layer"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.576;--dy1:0.44;--dz1:1.18;--dx2:0.567;--dy2:0.458;--dz2:1.22;--dx3:0.567;--dy3:0.458;--dz3:1.22;--mx0:0.78;--my0:0.5;--mz0:1;--mx1:0.37;--my1:0.45;--mz1:1.05;--mx2:0.75;--my2:0.45;--mz2:1.05;--mx3:0.365;--my3:0.5;--mz3:1" src="./assets/shots/panoptes-1.webp" srcset="./assets/shots/panoptes-1-s.webp 1440w, ./assets/shots/panoptes-1.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Panoptes: BTC/USDT saatlik mum grafiği" data-en-alt="Panoptes: BTC/USDT hourly candlestick chart"></div>
+<div class="layer in1"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.576;--dy1:0.44;--dz1:1.18;--dx2:0.567;--dy2:0.458;--dz2:1.22;--dx3:0.567;--dy3:0.458;--dz3:1.22;--mx0:0.78;--my0:0.5;--mz0:1;--mx1:0.37;--my1:0.45;--mz1:1.05;--mx2:0.75;--my2:0.45;--mz2:1.05;--mx3:0.365;--my3:0.5;--mz3:1" src="./assets/shots/panoptes-2.webp" srcset="./assets/shots/panoptes-2-s.webp 1440w, ./assets/shots/panoptes-2.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Panoptes: dört grafikli çalışma alanı" data-en-alt="Panoptes: workspace with four charts"></div>
+<div class="layer in2"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.576;--dy1:0.44;--dz1:1.18;--dx2:0.567;--dy2:0.458;--dz2:1.22;--dx3:0.567;--dy3:0.458;--dz3:1.22;--mx0:0.78;--my0:0.5;--mz0:1;--mx1:0.37;--my1:0.45;--mz1:1.05;--mx2:0.75;--my2:0.45;--mz2:1.05;--mx3:0.365;--my3:0.5;--mz3:1" src="./assets/shots/panoptes-3.webp" srcset="./assets/shots/panoptes-3-s.webp 1440w, ./assets/shots/panoptes-3.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Panoptes: kümülatif delta ve footprint" data-en-alt="Panoptes: cumulative delta and footprint"></div>
+<div class="layer in3"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.576;--dy1:0.44;--dz1:1.18;--dx2:0.567;--dy2:0.458;--dz2:1.22;--dx3:0.567;--dy3:0.458;--dz3:1.22;--mx0:0.78;--my0:0.5;--mz0:1;--mx1:0.37;--my1:0.45;--mz1:1.05;--mx2:0.75;--my2:0.45;--mz2:1.05;--mx3:0.365;--my3:0.5;--mz3:1" src="./assets/shots/panoptes-4.webp" srcset="./assets/shots/panoptes-4-s.webp 1440w, ./assets/shots/panoptes-4.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Panoptes: piyasa tarayıcısı" data-en-alt="Panoptes: market scanner"></div>
+</div>
+<div class="card">
+<div class="cap cap0"><h3 data-en="Open it and start drawing">Açın ve çizmeye başlayın</h3><p data-en="Nothing to install. 18 chart types, 63 indicators and drawing tools are ready in the browser.">Kurulum gerekmez. 18 grafik türü, 63 gösterge ve çizim araçları tarayıcıda hazır.</p></div>
+<div class="cap cap1"><h3 data-en="Put markets side by side">Piyasaları yan yana koyun</h3><p data-en="Bitcoin, NVIDIA and Turkish Airlines on one screen. A workspace splits into as many as 16 charts.">Bitcoin, NVIDIA ve Türk Hava Yolları aynı ekranda. Çalışma alanı 16 grafiğe kadar bölünür.</p></div>
+<div class="cap cap2"><h3 data-en="See which side is pushing">Hangi taraf baskın, görün</h3><p data-en="Cumulative delta adds up the gap between buying and selling volume. The footprint table breaks it down price by price.">Kümülatif delta, alım ve satım hacmi arasındaki farkı biriktirir. Footprint tablosu aynı farkı fiyat fiyat gösterir.</p></div>
+<div class="cap cap3"><h3 data-en="Scan the market">Piyasayı tarayın</h3><p data-en="Sort hundreds of pairs by volume and daily change, then open the one that stands out.">Yüzlerce pariteyi hacme ve günlük değişime göre sıralayın, dikkatinizi çekeni grafikte açın.</p></div>
+</div>
+</div></div>
+<dl class="facts wrap">
+<div><dt data-en="Markets">Piyasalar</dt><dd data-en="Crypto, US equities, Borsa Istanbul, world exchanges and ETFs">Kripto, ABD hisseleri, Borsa İstanbul, dünya borsaları ve borsa yatırım fonları</dd></div>
+<div><dt data-en="Platforms">Platformlar</dt><dd data-en="Web, Windows">Web, Windows</dd></div>
+<div><dt data-en="Latest version">Son sürüm</dt><dd data-en="0.17.4">0.17.4</dd></div>
+<div><dt data-en="License">Lisans</dt><dd data-en="Apache 2.0">Apache 2.0</dd></div>
+</dl>
+</section>
+<section class="project" id="awareness" aria-labelledby="awareness-name">
+<div class="opening wrap">
+<img src="./assets/awareness.svg" width="96" height="96" alt="">
+<h2 id="awareness-name">Awareness</h2>
+<p data-en="Turns public web text into a searchable archive on your own computer.">Herkese açık web metinlerini bilgisayarınızda aranabilir bir arşive dönüştürür.</p>
+<div class="links"><a class=primary href="https://github.com/nazmiefearmutcu/awareness/releases/latest" target="_blank" rel="noopener"><span data-en="Download">İndir</span><svg><use href="#external"/></svg></a><a href="https://github.com/nazmiefearmutcu/awareness" target="_blank" rel="noopener"><span data-en="Source code">Kaynak kodu</span><svg><use href="#external"/></svg></a></div>
+</div>
+<div class="stage"><div class="pin">
+<div class="frame">
+<div class="layer"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.5;--dy1:0.5;--dz1:1;--dx2:0.5;--dy2:0.5;--dz2:1;--dx3:0.58;--dy3:0.609;--dz3:1.28;--mx0:0.39;--my0:0.5;--mz0:1;--mx1:0.39;--my1:0.5;--mz1:1;--mx2:0.39;--my2:0.5;--mz2:1;--mx3:0.44;--my3:0.58;--mz3:1.2" src="./assets/shots/awareness-1.webp" srcset="./assets/shots/awareness-1-s.webp 1440w, ./assets/shots/awareness-1.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Awareness: canlı yakalama ekranı" data-en-alt="Awareness: live capture screen"></div>
+<div class="layer in1"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.5;--dy1:0.5;--dz1:1;--dx2:0.5;--dy2:0.5;--dz2:1;--dx3:0.58;--dy3:0.609;--dz3:1.28;--mx0:0.39;--my0:0.5;--mz0:1;--mx1:0.39;--my1:0.5;--mz1:1;--mx2:0.39;--my2:0.5;--mz2:1;--mx3:0.44;--my3:0.58;--mz3:1.2" src="./assets/shots/awareness-2.webp" srcset="./assets/shots/awareness-2-s.webp 1440w, ./assets/shots/awareness-2.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Awareness: saklanan metinler" data-en-alt="Awareness: stored documents"></div>
+<div class="layer in2"><img style="--dx0:0.5;--dy0:0.5;--dz0:1;--dx1:0.5;--dy1:0.5;--dz1:1;--dx2:0.5;--dy2:0.5;--dz2:1;--dx3:0.58;--dy3:0.609;--dz3:1.28;--mx0:0.39;--my0:0.5;--mz0:1;--mx1:0.39;--my1:0.5;--mz1:1;--mx2:0.39;--my2:0.5;--mz2:1;--mx3:0.44;--my3:0.58;--mz3:1.2" src="./assets/shots/awareness-3.webp" srcset="./assets/shots/awareness-3-s.webp 1440w, ./assets/shots/awareness-3.webp 2880w" sizes="(max-width:760px) 150vw, 130vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Awareness: “research” araması ve sonuçları" data-en-alt="Awareness: search results for “research”"></div>
+</div>
+<div class="card">
+<div class="cap cap0"><h3 data-en="Listen to your sources">Kaynakları dinleyin</h3><p data-en="It reads RSS feeds and sitemaps in turn and extracts the text of new pages. It follows each site’s robots.txt.">RSS akışlarını ve site haritalarını sırayla okur, yeni sayfaları metne çevirir. Sitelerin robots.txt kurallarına uyar.</p></div>
+<div class="cap cap1"><h3 data-en="Every text keeps its source">Her metnin kaynağı belli</h3><p data-en="The title, address and date are stored with the text. Copies of the same story fold into one record.">Başlık, adres ve tarih metinle birlikte saklanır. Aynı haberin kopyaları tek kayıtta toplanır.</p></div>
+<div class="cap cap2"><h3 data-en="Search the archive">Arşivde arayın</h3><p data-en="Run a full-text search, then narrow the results by source, language and date.">Tam metin araması yapın; sonuçları kaynağa, dile ve tarihe göre daraltın.</p></div>
+<div class="cap cap3"><h3 data-en="Find the sentence you need">Aradığınız cümleyi bulun</h3><p data-en="Each result shows your search term inside its sentence, along with the address it came from.">Her sonuç, aranan sözü geçtiği cümlenin içinde ve kaynağının adresiyle birlikte gösterir.</p></div>
+</div>
+</div></div>
+<dl class="facts wrap">
+<div><dt data-en="Sources">Kaynaklar</dt><dd data-en="RSS, sitemaps, Common Crawl, FineWeb and GDELT. Also includes term frequency, topic tracking and alerts.">RSS, site haritaları, Common Crawl, FineWeb ve GDELT. Terim sıklığı, konu takibi ve uyarılar da var.</dd></div>
+<div><dt data-en="Platforms">Platformlar</dt><dd data-en="Windows, macOS, Linux">Windows, macOS, Linux</dd></div>
+<div><dt data-en="Latest version">Son sürüm</dt><dd data-en="0.3.0">0.3.0</dd></div>
+<div><dt data-en="License">Lisans</dt><dd data-en="MIT">MIT</dd></div>
+</dl>
+</section>
+<section class="project" id="prizma" aria-labelledby="prizma-name">
+<div class="opening wrap">
+<img src="./assets/prizma.svg" width="96" height="96" alt="">
+<h2 id="prizma-name">Prizma</h2>
+<p data-en="How can a model learn something new without forgetting the old? Prizma studies this through small experiments.">Bir model yeni bir şey öğrenirken eskisini nasıl unutmaz? Prizma bunu küçük deneylerle araştırır.</p>
+<div class="links"><a class=primary href="https://github.com/nazmiefearmutcu/Prizma/blob/main/docs/Prizma.md" target="_blank" rel="noopener"><span data-en="Read the experiment report">Deney raporunu oku</span><svg><use href="#external"/></svg></a><a href="https://github.com/nazmiefearmutcu/Prizma" target="_blank" rel="noopener"><span data-en="Source code">Kaynak kodu</span><svg><use href="#external"/></svg></a></div>
+</div>
+<div class="stage"><div class="pin">
+<div class="frame plain">
+<div class="layer solid"><div class="chart"><h4 data-en="Accuracy on the first task after each new one">İlk görevdeki başarı, her yeni görevden sonra</h4><div class="plot"><div class="axis"><i style="bottom:0%"></i><span style=bottom:0% data-en="0%">%0</span><i style="bottom:50%"></i><span style=bottom:50% data-en="50%">%50</span><i style="bottom:100%"></i><span style=bottom:100% data-en="100%">%100</span></div><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="net" points="0,13 25,59 50,62 75,72 100,68"/></svg><b class="net" style="left:0%;bottom:87%"></b><b class="net" style="left:25%;bottom:41%"></b><b class="net" style="left:50%;bottom:38%"></b><b class="net" style="left:75%;bottom:28%"></b><b class="net" style="left:100%;bottom:32%"></b><span class="val net up" style="left:0%;bottom:87%" data-en="87%">%87</span><span class="val net" style="left:100%;bottom:32%" data-en="32%">%32</span><span class="name net" style="left:50%;bottom:38%" data-en="Ordinary network">Sıradan ağ</span></div><div class="xs"><span style="left:0%" data-en="Task 1">1. görev</span><span style="left:25%" data-en="Task 2">2. görev</span><span style="left:50%" data-en="Task 3">3. görev</span><span style="left:75%" data-en="Task 4">4. görev</span><span style="left:100%" data-en="Task 5">5. görev</span></div></div></div></div>
+<div class="layer solid in1"><div class="chart"><h4 data-en="Accuracy on the first task after each new one">İlk görevdeki başarı, her yeni görevden sonra</h4><div class="plot"><div class="axis"><i style="bottom:0%"></i><span style=bottom:0% data-en="0%">%0</span><i style="bottom:50%"></i><span style=bottom:50% data-en="50%">%50</span><i style="bottom:100%"></i><span style=bottom:100% data-en="100%">%100</span></div><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="net" points="0,13 25,59 50,62 75,72 100,68"/><polyline class="pz" points="0,20 25,20 50,20 75,20 100,20"/></svg><b class="net" style="left:0%;bottom:87%"></b><b class="net" style="left:25%;bottom:41%"></b><b class="net" style="left:50%;bottom:38%"></b><b class="net" style="left:75%;bottom:28%"></b><b class="net" style="left:100%;bottom:32%"></b><span class="val net up" style="left:0%;bottom:87%" data-en="87%">%87</span><span class="val net" style="left:100%;bottom:32%" data-en="32%">%32</span><span class="name net" style="left:50%;bottom:38%" data-en="Ordinary network">Sıradan ağ</span><b class="pz" style="left:0%;bottom:80%"></b><b class="pz" style="left:25%;bottom:80%"></b><b class="pz" style="left:50%;bottom:80%"></b><b class="pz" style="left:75%;bottom:80%"></b><b class="pz" style="left:100%;bottom:80%"></b><span class="val pz" style="left:100%;bottom:80%" data-en="80%">%80</span><span class="name pz" style="left:50%;bottom:80%" data-en="Prizma">Prizma</span></div><div class="xs"><span style="left:0%" data-en="Task 1">1. görev</span><span style="left:25%" data-en="Task 2">2. görev</span><span style="left:50%" data-en="Task 3">3. görev</span><span style="left:75%" data-en="Task 4">4. görev</span><span style="left:100%" data-en="Task 5">5. görev</span></div></div></div></div>
+<div class="layer solid in2"><div class="chart"><h4 data-en="Average accuracy lost on learned tasks (points)">Öğrenilen görevlerdeki ortalama başarı kaybı (puan)</h4><div class="bars"><span data-en="Ordinary network">Sıradan ağ</span><div><i class="net" style="width:88.0%"></i><em>55</em></div><span data-en="EWC">EWC</span><div><i class="net" style="width:65.60000000000001%"></i><em>41</em></div><span data-en="Replaying old examples">Eski örnekleri tekrar etme</span><div><i class="net" style="width:25.599999999999998%"></i><em>16</em></div><span data-en="Prizma">Prizma</span><div><i class="pz" style="width:0.0%"></i><em>0</em></div></div></div></div>
+<div class="layer solid in3"><div class="chart"><h4 data-en="Average accuracy across all tasks">Tüm görevlerdeki ortalama başarı</h4><div class="plot"><div class="axis"><i style="bottom:0%"></i><span style=bottom:0% data-en="0%">%0</span><i style="bottom:50%"></i><span style=bottom:50% data-en="50%">%50</span><i style="bottom:100%"></i><span style=bottom:100% data-en="100%">%100</span></div><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="net" points="0,57 25,70 50,74 75,76 100,78"/><polyline class="pz" points="0,17 25,28 50,44 75,57 100,66"/></svg><b class="net" style="left:0%;bottom:43%"></b><b class="net" style="left:25%;bottom:30%"></b><b class="net" style="left:50%;bottom:26%"></b><b class="net" style="left:75%;bottom:24%"></b><b class="net" style="left:100%;bottom:22%"></b><span class="val net" style="left:0%;bottom:43%" data-en="43%">%43</span><span class="val net" style="left:100%;bottom:22%" data-en="22%">%22</span><span class="name net" style="left:50%;bottom:26%" data-en="Ordinary network">Sıradan ağ</span><b class="pz" style="left:0%;bottom:83%"></b><b class="pz" style="left:25%;bottom:72%"></b><b class="pz" style="left:50%;bottom:56%"></b><b class="pz" style="left:75%;bottom:43%"></b><b class="pz" style="left:100%;bottom:34%"></b><span class="val pz" style="left:0%;bottom:83%" data-en="83%">%83</span><span class="val pz" style="left:100%;bottom:34%" data-en="34%">%34</span><span class="name pz" style="left:50%;bottom:56%" data-en="Prizma">Prizma</span></div><div class="xs"><span style="left:0%" data-en="Distinct subjects">Ayrı konular</span><span style="left:25%" data-en=""></span><span style="left:50%" data-en=""></span><span style="left:75%" data-en=""></span><span style="left:100%" data-en="Blurred subjects">Karışık konular</span></div></div></div></div>
+</div>
+<div class="card">
+<div class="cap cap0"><h3 data-en="New knowledge erases the old">Yeni bilgi eskisini siler</h3><p data-en="An ordinary network learns five tasks in a row. Its accuracy on the first falls from 87% to 32%.">Sıradan bir ağ beş görevi art arda öğreniyor. İlk görevdeki başarısı %87’den %32’ye düşüyor.</p></div>
+<div class="cap cap1"><h3 data-en="Prizma holds on to the first task">Prizma ilk görevi koruyor</h3><p data-en="A separate expert steps in for each new subject. Accuracy on the first task stays at 80%.">Her yeni konu için ayrı bir uzman devreye giriyor. İlk görevdeki başarı %80’de kalıyor.</p></div>
+<div class="cap cap2"><h3 data-en="Next to common methods">Yaygın yöntemlerle yan yana</h3><p data-en="Averaged over ten runs, Prizma forgets nothing it learned. It is never told where one task ends and the next begins.">On tekrarın ortalamasında Prizma öğrendiğini unutmuyor. Üstelik görevlerin nerede değiştiği ona söylenmiyor.</p></div>
+<div class="cap cap3"><h3 data-en="Its limits are published too">Sınırları da yayımlanıyor</h3><p data-en="These results come from small, synthetic data. As the subjects blur together, Prizma’s accuracy falls as well.">Bu sonuçlar küçük, yapay verilerden geliyor. Konular birbirine karıştıkça Prizma’nın başarısı da düşüyor.</p></div>
+</div>
+</div></div>
+<dl class="facts wrap">
+<div><dt data-en="Topics">Konular</dt><dd data-en="Continual learning, sequence models and memory">Sürekli öğrenme, dizi modelleri ve bellek</dd></div>
+<div><dt data-en="Built with">Araçlar</dt><dd data-en="Python, NumPy, PyTorch">Python, NumPy, PyTorch</dd></div>
+<div><dt data-en="Latest version">Son sürüm</dt><dd data-en="0.2.0">0.2.0</dd></div>
+<div><dt data-en="License">Lisans</dt><dd data-en="Apache 2.0">Apache 2.0</dd></div>
+</dl>
+</section>
 </main>
-<footer class="wrap"><span>© 2026 Entropy</span><a href="#top"><span data-en="Back to top">Başa dön</span><svg><use href="#down"/></svg></a></footer>
-<dialog aria-labelledby="title">
-<form method="dialog"><button id="close" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
-<img width="60" height="60" alt=""><h2 id="title"></h2><p></p><div class="actions"></div></dialog>
+<footer class="wrap"><span>© 2026 Entropiy</span><a href="#top"><span data-en="Back to top">Başa dön</span><svg><use href="#down"/></svg></a></footer>
 </body></html>
