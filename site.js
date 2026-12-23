@@ -39,25 +39,56 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: '-50% 0px -50% 0px' });
 all('.project').forEach(section => observer.observe(section));
 
-// The stages run on CSS scroll timelines. Where those are missing, scrub the same keyframes by hand.
-if (!CSS.supports('animation-timeline', 'view()')) {
-  document.documentElement.classList.add('scrub');
-  const stages = all('.stage').map(stage => ({ stage, animations: null }));
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const bar = $('header').offsetHeight;
-    for (const item of stages) {
-      const box = item.stage.getBoundingClientRect();
-      if (box.top > innerHeight || box.bottom < 0) continue;
-      item.animations ??= item.stage.getAnimations({ subtree: true });
-      const enter = Math.min(1, Math.max(0, 1 - (box.top - bar) / (innerHeight - bar)));
-      const pinned = Math.min(1, Math.max(0, (bar - box.top) / (box.height - innerHeight + bar)));
-      for (const a of item.animations) a.currentTime = 1000 * (a.animationName === 'grow' ? enter : pinned);
-    }
-  };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
-  update();
+// Scenes play while scrolling down and never backwards. Scrolling up, whatever has played takes no room,
+// so the page moves straight up past the picture as it was left. A scene below the screen starts over.
+const stages = all('.stage').map(el => ({ el, pin: el.firstElementChild, animations: el.getAnimations({ subtree: true }), done: 0, played: 0, grown: 0 }));
+const setDone = (s, value) => { s.done = value; s.el.style.setProperty('--p', value); };
+const seek = s => {
+  for (const a of s.animations) {
+    const time = 1000 * (a.animationName === 'grow' ? s.grown : s.played);
+    if (a.currentTime !== time) a.currentTime = time;
+  }
+};
+const restart = s => { if (s.done) setDone(s, 0); s.played = s.grown = 0; seek(s); };
+
+let lastY = scrollY, queued = false, idle = false, dragging = false;
+function update() {
+  queued = false;
+  const y = scrollY, bar = $('header').offsetHeight, boxes = stages.map(s => s.el.getBoundingClientRect());
+  const fold = !dragging && (idle || y < lastY);
+  let shift = 0;
+  stages.forEach((s, i) => {
+    const { top, height } = boxes[i];
+    if (top >= innerHeight) { if (s.grown) restart(s); return; }
+    const room = height - s.pin.offsetHeight;
+    const offset = Math.min(Math.max(bar - top, 0), room);
+    s.grown = Math.max(s.grown, Math.min(1, (innerHeight - top) / (innerHeight - bar)));
+    if (offset >= 1) s.played = Math.max(s.played, room - offset < 1 ? 1 : s.done + (1 - s.done) * offset / room);
+    seek(s);
+    if (fold && s.played > s.done) { setDone(s, s.played); shift += offset; }
+  });
+  if (shift) scrollTo({ top: y - shift, behavior: 'instant' });
+  lastY = scrollY;
+  idle = false;
 }
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+const rest = () => { idle = true; queue(); };
+let timer;
+addEventListener('scroll', () => {
+  queue();
+  if (!('onscrollend' in window)) { clearTimeout(timer); timer = setTimeout(rest, 160); }
+}, { passive: true });
+addEventListener('scrollend', rest);
+addEventListener('resize', queue);
+// Folding a scene changes the page height, which would throw off a scrollbar that is being dragged
+addEventListener('pointerdown', e => { dragging = e.clientX >= document.documentElement.clientWidth; });
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { if (dragging) { dragging = false; rest(); } });
+// A link to a project shows it from its first step
+for (const a of all('a[href^="#"]')) a.addEventListener('click', () => stages.forEach(restart));
+
+// Reload and back return to the same place
+addEventListener('pagehide', () => { try { sessionStorage.stages = JSON.stringify(stages.map(s => s.done)); } catch {} });
+if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') {
+  try { JSON.parse(sessionStorage.stages).forEach((value, i) => { setDone(stages[i], value); stages[i].played = value; }); } catch {}
+}
+update();

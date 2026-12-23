@@ -1,6 +1,7 @@
 @font-face{font-family:DM;src:url(assets/dm-sans-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:DM;src:url(assets/dm-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 1000;font-display:swap}
 *{box-sizing:border-box}
+html{overflow-anchor:none}
 :root{--ink:#252525;--mid:#616161;--stroke:#dfdfdf;--light:#f4f4f4;--violet:#8764ff;--bar:60px;--gap:16px;scroll-padding-top:var(--bar)}
 body,h1,h2,h3,h4,p,dl,dd{margin:0}
 body{background:#fff;color:var(--ink);font:450 17px/1.5 DM,Arial,sans-serif;letter-spacing:-.018em;overflow-x:clip}
@@ -46,7 +47,8 @@ h2{font-weight:570;font-size:clamp(58px,13vw,236px);line-height:1;letter-spacing
 .links a:not(.primary):hover{color:var(--mid)}
 
 /* project: full-screen stage */
-.stage{view-timeline:--stage block;height:230vh}
+/* --p is the part of the scene already played: site.js raises it so a played part takes no scrolling on the way up */
+.stage{--travel:130vh;height:calc(100svh - var(--bar) + (1 - var(--p,0))*var(--travel))}
 .pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));padding:var(--gap)}
 .frame{position:relative;height:100%;border-radius:20px;overflow:hidden;background:#e9e9e9;container-type:size}
 .frame.plain{background:var(--light)}
@@ -60,15 +62,15 @@ h2{font-weight:570;font-size:clamp(58px,13vw,236px);line-height:1;letter-spacing
 h3{font-size:clamp(24px,2.1vw,34px);line-height:1.12;font-weight:600;letter-spacing:-.045em;text-wrap:balance;margin-bottom:12px}
 .cap p{color:var(--mid);text-wrap:pretty}
 
-.frame{animation:grow linear both;animation-timeline:--stage;animation-range:entry 10% contain 0%}
-.layer img{animation:cam linear both;animation-timeline:--stage;animation-range:contain}
-.in1{animation:in1 linear both;animation-timeline:--stage;animation-range:contain}
-.in2{animation:in2 linear both;animation-timeline:--stage;animation-range:contain}
-.in3{animation:in3 linear both;animation-timeline:--stage;animation-range:contain}
-.cap0{animation:cap0 linear both;animation-timeline:--stage;animation-range:contain}
-.cap1{animation:cap1 linear both;animation-timeline:--stage;animation-range:contain}
-.cap2{animation:cap2 linear both;animation-timeline:--stage;animation-range:contain}
-.cap3{animation:cap3 linear both;animation-timeline:--stage;animation-range:contain}
+.frame{animation:grow 1s linear both paused}
+.layer img{animation:cam 1s linear both paused}
+.in1{animation:in1 1s linear both paused}
+.in2{animation:in2 1s linear both paused}
+.in3{animation:in3 1s linear both paused}
+.cap0{animation:cap0 1s linear both paused}
+.cap1{animation:cap1 1s linear both paused}
+.cap2{animation:cap2 1s linear both paused}
+.cap3{animation:cap3 1s linear both paused}
 @keyframes grow{from{transform:scale(.82)}}
 @keyframes cam{
 0%,12%{transform:translate(clamp(50cqw - var(--z0)*var(--w)/2,(.5 - var(--x0))*var(--z0)*var(--w),var(--z0)*var(--w)/2 - 50cqw),clamp(50cqh - var(--z0)*var(--h)/2,(.5 - var(--y0))*var(--z0)*var(--h),var(--z0)*var(--h)/2 - 50cqh)) scale(var(--z0));animation-timing-function:ease-in-out}
@@ -83,17 +85,14 @@ h3{font-size:clamp(24px,2.1vw,34px);line-height:1.12;font-weight:600;letter-spac
 @keyframes cap2{0%,48%{opacity:0}53%,71%{opacity:1}76%,100%{opacity:0}}
 @keyframes cap3{0%,76%{opacity:0}81%,100%{opacity:1}}
 
-/* Browsers without scroll timelines: site.js drives the same keyframes (.scrub). Without JS the stage is a plain picture and list. */
-@supports not (animation-timeline:view()){
-.scrub :is(.frame,.layer,.layer img,.cap){animation-duration:1s;animation-play-state:paused}
-html:not(.scrub) :is(.frame,.layer,.layer img,.cap){animation:none}
-html:not(.scrub) .stage{height:auto}
-html:not(.scrub) .pin{position:static;height:auto}
-html:not(.scrub) .frame{height:auto;aspect-ratio:8/5}
-html:not(.scrub) .layer+.layer{display:none}
-html:not(.scrub) .card{position:static;width:auto;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;align-items:start}
-html:not(.scrub) .cap{grid-area:auto}
-}
+/* Without JS the stage is a plain picture and list. */
+html:not(.js) :is(.frame,.layer,.layer img,.cap){animation:none}
+html:not(.js) .stage{height:auto}
+html:not(.js) .pin{position:static;height:auto}
+html:not(.js) .frame{height:auto;aspect-ratio:8/5}
+html:not(.js) .layer+.layer{display:none}
+html:not(.js) .card{position:static;width:auto;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;align-items:start}
+html:not(.js) .cap{grid-area:auto}
 
 /* charts */
 .chart{position:absolute;inset:clamp(26px,5cqh,56px) clamp(24px,5cqw,90px) clamp(26px,5cqh,56px) max(40cqw,510px);display:flex;flex-direction:column}
@@ -153,7 +152,7 @@ nav a[aria-current]{box-shadow:0 2px 0 var(--ink)}
 h1{font-size:clamp(76px,22vw,190px)}
 .intro p{margin:14px 0 20px;max-width:27em}
 .opening{padding-block:48px 40px}
-.stage{height:220vh}
+.stage{--travel:120vh}
 .pin{display:flex;flex-direction:column;gap:var(--gap)}
 .frame{flex:1;height:auto;min-height:0;border-radius:16px}
 .layer img{--x0:var(--mx0);--y0:var(--my0);--z0:var(--mz0);--x1:var(--mx1);--y1:var(--my1);--z1:var(--mz1);--x2:var(--mx2);--y2:var(--my2);--z2:var(--mz2);--x3:var(--mx3);--y3:var(--my3);--z3:var(--mz3)}
