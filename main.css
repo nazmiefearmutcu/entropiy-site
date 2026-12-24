@@ -30,7 +30,7 @@ nav a[aria-current] span{box-shadow:0 2px 0 var(--ink)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
 .intro{position:absolute;left:7%;bottom:clamp(36px,7vh,84px)}
 h1{font-weight:570;font-size:clamp(84px,11.2vw,210px);line-height:.95;letter-spacing:-.073em;margin-left:-.064em}
-.intro p{color:var(--mid);font-size:clamp(18px,1.5vw,24px);max-width:21em;text-wrap:balance;margin:26px 0 30px}
+.intro .primary{margin-top:34px}
 .primary{background:var(--ink);color:#fff;width:fit-content;padding:14px 22px 14px 24px;gap:14px;font-size:16px;font-weight:550;border-radius:36px;transition:background .2s}
 .primary:hover{background:#4a4a4a}
 .primary svg{width:18px}
@@ -150,7 +150,7 @@ nav a[aria-current]{box-shadow:0 2px 0 var(--ink)}
 .hero img{object-position:50% 78%}
 .intro{position:static;padding:14px 6% 30px}
 h1{font-size:clamp(76px,22vw,190px)}
-.intro p{margin:14px 0 20px;max-width:27em}
+.intro .primary{margin-top:22px}
 .opening{padding-block:48px 40px}
 .stage{--travel:120vh}
 .pin{display:flex;flex-direction:column;gap:var(--gap)}
